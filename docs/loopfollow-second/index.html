@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build LoopFollow_Second with Xcode Cloud</title>
+<style>
+:root { color-scheme: light dark; --line: #8884; --accent: #0a63c9; --back: #fff; --text: #111; }
+@media (prefers-color-scheme: dark) { :root { --accent: #2f7fe0; --back: #111; --text: #f2f2f2; } }
+html, body, textarea { background: var(--back); color: var(--text); }
+* { box-sizing: border-box; }
+body { font: 17px/1.5 system-ui; margin: 0 auto; max-width: 600px; padding: 24px 18px 60px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 20px; margin: 0 0 6px; }
+section { border-top: 1px solid var(--line); padding: 20px 0; }
+p { margin: 0 0 12px; } ol, ul { margin: 0 0 12px; padding-left: 24px; }
+.button { display: block; width: 100%; border: 0; border-radius: 12px; padding: 14px; background: var(--accent); color: #fff; font: 600 17px system-ui; text-align: center; text-decoration: none; }
+textarea { width: 100%; height: 70px; font: 12px ui-monospace, monospace; margin: 8px 0 12px; }
+.notice { border: 2px solid #d9822b; border-radius: 12px; padding: 14px 14px 2px; margin: 0 0 16px; }
+details { border-top: 1px solid var(--line); padding: 16px 0; } summary { font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Build LoopFollow_Second with Xcode Cloud</h1>
+<p>Set up everything LoopFollow_Second needs from your iPhone, then let Apple build it and send it to TestFlight. You don't need a Mac.</p>
+<div class="notice">
+<p><b>This is an early test.</b> Nobody has told us yet that they finished it on a real Apple account. If a step stops, tell us which one and what it said.</p>
+<p><b>Choose <code>main</code></b> in step 4 and again in step 5. The <code>dev</code> branch doesn't have the build script.</p>
+</div>
+<p><b>LoopFollow_Second is an extra copy of LoopFollow</b>, for following more than one person from the same phone. It is a separate app, with its own copy on GitHub and its own shortcut. For the first person, use <a href="../loopfollow/">the LoopFollow guide</a>.</p>
+<p><b>This works whether or not you have built LoopFollow_Second before.</b> It adds only what your Apple account is missing.</p>
+<div class="notice">
+<p><b>Is LoopFollow_Second already in your TestFlight?</b> Then you have both accounts and your copy on GitHub, so you can skip steps 1 and 2:</p>
+<ol><li>Open your copy of LoopFollow_Second on GitHub, choose the <b>main</b> branch, tap <b>Sync fork</b>, then <b>Update branch</b>.</li>
+<li>Continue from <a href="#add">step 3</a>, and do all the steps after it. Step 4 adds only what your Apple account is missing.</li>
+<li>In step 5, the form finds the app you have, so it doesn't ask for a name. If you don't see <b>Add me to TestFlight</b>, you are already in the group and can go on to <b>Start a build</b>.</li></ol>
+<p>The new build updates the app you have.</p>
+</div>
+<p><b>If you already build LoopFollow_Second with GitHub</b>, turn that build off when you finish here. In your fork, open <b>Actions</b>, choose the build, tap the <b>...</b> menu, and choose <b>Disable workflow</b>. If you build both ways, both could use the same build number, and TestFlight would refuse the second one.</p>
+<p><b>Use the Safari app for all of this.</b> If you opened this page inside another app, such as a chat or mail app, open it in Safari first.</p>
+<p>To learn what LoopFollow does and how to set it up, read <a href="https://loopfollowdocs.org/">LoopFollowDocs</a>.</p>
+<section>
+<h2>1. Get your two accounts</h2>
+<ul>
+<li>A paid <a href="https://developer.apple.com/programs/enroll/">Apple developer account</a>. Apple can take a few days to approve it. Then sign in to <a href="https://developer.apple.com/account">your account page</a> and accept any agreement it shows. Do the same in <a href="https://appstoreconnect.apple.com">App Store Connect</a>, under <b>Business</b>.</li>
+<li>A free <a href="https://github.com/signup">GitHub account</a>.</li>
+</ul>
+</section>
+<section>
+<h2>2. Make your copy of LoopFollow_Second</h2>
+<a class="button" href="https://github.com/loopandlearn/LoopFollow_Second/fork">Copy LoopFollow_Second on GitHub</a>
+<p style="margin-top:12px">Leave the name as <b>LoopFollow_Second</b> and tap <b>Create fork</b>. To get the development version as well, first turn off <b>Copy the main branch only</b>.</p>
+</section>
+<section>
+<h2>3. Add the shortcut</h2>
+<a class="button" id="add" href="Set%20Up%20New%20LoopFollow_Second.shortcut">Download the shortcut</a>
+<ol style="margin-top:12px">
+<li>Tap <b>Download</b> when Safari asks. This only saves a file. The shortcut isn't on your iPhone until you finish the next two steps.</li>
+<li>Tap the menu button beside the address, then <b>Downloads</b>, then <b>Set Up New LoopFollow_Second</b>. If you don't see <b>Downloads</b>, open the <b>Files</b> app and look in its <b>Downloads</b> folder.</li>
+<li>The Shortcuts app opens. Tap <b>Set Up Shortcut</b>, enter your GitHub username, and tap <b>Add Shortcut</b>. If the keyboard covers that button, tap the <b>X</b> above the keyboard first. The shortcut remembers the name, so you only enter it once.</li>
+<li>Open the <b>Settings</b> app and go to <b>Apps</b>, <b>Shortcuts</b>, <b>Advanced</b>. Turn on <b>Allow Running Scripts</b>. You can turn it off again when you finish.</li>
+</ol>
+</section>
+<section>
+<h2>4. Prepare your Apple account</h2>
+<a class="button" href="https://developer.apple.com/account/resources/identifiers/list">Open Apple's developer site</a>
+<ol style="margin-top:12px">
+<li>Sign in, and stay on that page.</li>
+<li>Tap the menu button beside the address, then <b>Share</b>. On older iPhones, <b>Share</b> is at the bottom of the screen.</li>
+<li>Tap <b>View More</b> if you see it, scroll to the bottom, and tap <b>Set Up New LoopFollow_Second</b>.</li>
+<li>Choose <b>main</b> (the released version) or <b>dev</b> (the development version).</li>
+<li>iPhone asks whether the shortcut can connect to <b>api.github.com</b>, where it looks for your copy, and then to <b>apple.com</b>, where it opens the form. The warnings are the same for every shortcut like this. Tap <b>Allow</b> each time.</li>
+<li>Tap <b>Check</b>. This changes nothing. Then tap <b>Create what is missing</b>.</li>
+<li>Wait until it says your Apple account is ready.</li>
+</ol>
+</section>
+<section>
+<h2>5. Set up the builds</h2>
+<a class="button" href="https://appstoreconnect.apple.com/apps">Open App Store Connect</a>
+<ol style="margin-top:12px">
+<li>Sign in, stay on that page, and run <b>Set Up New LoopFollow_Second</b> again the same way. iPhone may not ask for permission this time.</li>
+<li>Tap <b>Check</b>. It suggests a name for your app. You can change it, but every app at Apple needs a different name. Tap <b>Check</b> again.</li>
+<li>If it shows <b>Connect GitHub</b>, tap that and allow your LoopFollow_Second copy only. When it says it's connected, or keeps loading for more than half a minute, use Safari's tabs button to go back to the form and tap <b>Check</b> again.</li>
+<li>Tap <b>Set up Xcode Cloud</b> and wait for <b>Done</b>. This also creates your app. If Apple wants you to accept an agreement or give a company name first, the form says so.</li>
+<li>Tap <b>Add me to TestFlight</b>. If Apple refuses, the form says how to do it by hand.</li>
+<li>Tap <b>Start a build</b>.</li>
+</ol>
+</section>
+<section>
+<h2>6. Install LoopFollow_Second</h2>
+<p>Get Apple's <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight app</a>. Apple also emails you an invitation to test LoopFollow_Second, at the address of your Apple Account. Open that email on your iPhone and accept the invitation, or LoopFollow_Second won't appear in TestFlight. When the build finishes, LoopFollow_Second appears there. After you install it, open LoopFollow_Second in TestFlight and turn off <b>Automatic Updates</b>, so you choose when to install the next one.</p>
+<p>Builds never start by themselves, and each one expires after 90 days. To build again, open your copy on GitHub and tap <b>Sync fork</b>, then run the shortcut in App Store Connect, tap <b>Check</b>, and tap <b>Start a build</b>.</p>
+</section>
+<details>
+<summary>Is this safe?</summary>
+<p>The shortcut asks GitHub whether your copy is ready, then works only on Apple's own sites, in your own browser. It never sees your password, and it sends nothing to us. It only adds things to your Apple account; it never removes any. It uses calls Apple hasn't published, so Apple could change them and it could stop working.</p>
+</details>
+</body>
+</html>

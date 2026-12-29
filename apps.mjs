@@ -51,6 +51,14 @@ apps.new = {
   ]),
   capabilityNames: JSON.stringify({ APP_GROUPS: 'the App Group', HEALTHKIT: 'HealthKit', PUSH_NOTIFICATIONS: 'Push Notifications', SIRIKIT: 'Siri', NFC_TAG_READING: 'NFC', USERNOTIFICATIONS_TIMESENSITIVE: 'Time Sensitive Notifications' }),
 };
+// For people who already have the app: which steps to skip, and what looks different in the rest.
+const already = (name, branch) => `<div class="notice">
+<p><b>Is ${name} already in your TestFlight?</b> Then you have both accounts and your copy on GitHub, so you can skip steps 1 and 2:</p>
+<ol><li>Open your copy of ${name} on GitHub, choose the ${branch} branch, tap <b>Sync fork</b>, then <b>Update branch</b>.</li>
+<li>Continue from <a href="#add">step 3</a>, and do all the steps after it. Step 4 adds only what your Apple account is missing.</li>
+<li>In step 5, the form finds the app you have, so it doesn't ask for a name. If you don't see <b>Add me to TestFlight</b>, you are already in the group and can go on to <b>Start a build</b>.</li></ol>
+<p>The new build updates the app you have.</p>
+</div>`;
 // LoopFollow, for new and existing builders alike: only what is missing is added. Its build script is in loopandlearn/LoopFollow#898.
 apps.follow = {
   folder: 'loopfollow/', automatic: 'false', onlyPhones: 'false', page: 'page-new.html', shortcut: 'Set Up New LoopFollow', firstTime: 'true', name: 'LoopFollow', fork: 'LoopFollow', upstream: 'loopandlearn/LoopFollow',
@@ -59,7 +67,7 @@ apps.follow = {
   buildTime: 'When it finishes, it appears in TestFlight.', pageBuildTime: 'When the build finishes, LoopFollow appears there.',
   firstTitle: 'Build LoopFollow with Xcode Cloud',
   firstNotice: '<p><b>This is an early test, and only the <code>dev</code> branch works for now.</b> LoopFollow\'s released version doesn\'t have the build script yet. We have finished this once, and LoopFollow reached TestFlight.</p>\n<ul><li><b>New copy:</b> in step 2, turn off <b>Copy the main branch only</b>.</li><li><b>Copy you already have:</b> open its <b>dev</b> branch on GitHub and tap <b>Sync fork</b>.</li><li><b>Both:</b> choose <b>dev</b> in step 4 and again in step 5.</li></ul>',
-  firstWho: '<p><b>This works whether or not you have built LoopFollow before.</b> It adds only what your Apple account is missing. It doesn\'t cover LoopFollow_Second or LoopFollow_Third.</p>\n<p><b>If you already build LoopFollow with GitHub</b>, turn that build off when you finish here. In your fork, open <b>Actions</b>, choose the build, tap the <b>...</b> menu, and choose <b>Disable workflow</b>. If you build both ways, both could use the same build number, and TestFlight would refuse the second one.</p>',
+  firstWho: '<p><b>This works whether or not you have built LoopFollow before.</b> It adds only what your Apple account is missing. To follow more people, there are also guides for <a href="../loopfollow-second/">LoopFollow_Second</a> and <a href="../loopfollow-third/">LoopFollow_Third</a>.</p>\n' + already('LoopFollow', '<b>dev</b>') + '\n<p><b>If you already build LoopFollow with GitHub</b>, turn that build off when you finish here. In your fork, open <b>Actions</b>, choose the build, tap the <b>...</b> menu, and choose <b>Disable workflow</b>. If you build both ways, both could use the same build number, and TestFlight would refuse the second one.</p>',
   firstBefore: '<p>To learn what LoopFollow does and how to set it up, read <a href="https://loopfollowdocs.org/">LoopFollowDocs</a>.</p>',
   groupName: 'LoopFollow App Group', group: 'group.com.${team}.LoopFollow', identifierPrefix: 'com.${team}.LoopFollow',
   // The same as the "identifiers" lane in LoopFollow's Fastfile.
@@ -72,6 +80,23 @@ apps.follow = {
   ]),
   capabilityNames: apps.new.capabilityNames,
 };
+// LoopFollow_Second and LoopFollow_Third: LoopFollow in repositories of their own, to follow more than one person from the same phone.
+// Each has its own workspace, app, identifiers and App Group. The scheme is called LoopFollow in all three.
+for (const [key, which] of [['followSecond', 'Second'], ['followThird', 'Third']]) {
+  const { follow } = apps, name = 'LoopFollow_' + which;
+  apps[key] = {
+    ...follow, folder: `loopfollow-${which.toLowerCase()}/`, shortcut: 'Set Up New ' + name, name, fork: name, upstream: 'loopandlearn/' + name,
+    container: name + '.xcworkspace', bundle: `${follow.bundle}.${which}`, group: `${follow.group}.${which}`, identifierPrefix: `${follow.identifierPrefix}.${which}`,
+    // The names the "identifiers" lane gives them.
+    groupName: `LoopFollow${which} App Group`,
+    identifiers: JSON.stringify(JSON.parse(follow.identifiers).map(i => ({ ...i, name: i.name.replace('LoopFollow', 'LoopFollow' + which) }))),
+    noScript: 'Make sure the username is right and the branch is main, and sync your fork.',
+    pageBuildTime: `When the build finishes, ${name} appears there.`,
+    firstTitle: `Build ${name} with Xcode Cloud`,
+    firstNotice: '<p><b>This is an early test.</b> Nobody has told us yet that they finished it on a real Apple account. If a step stops, tell us which one and what it said.</p>\n<p><b>Choose <code>main</code></b> in step 4 and again in step 5. The <code>dev</code> branch doesn\'t have the build script.</p>',
+    firstWho: `<p><b>${name} is an extra copy of LoopFollow</b>, for following more than one person from the same phone. It is a separate app, with its own copy on GitHub and its own shortcut. For the first person, use <a href="../loopfollow/">the LoopFollow guide</a>.</p>\n<p><b>This works whether or not you have built ${name} before.</b> It adds only what your Apple account is missing.</p>\n${already(name, '<b>main</b>')}\n<p><b>If you already build ${name} with GitHub</b>, turn that build off when you finish here. In your fork, open <b>Actions</b>, choose the build, tap the <b>...</b> menu, and choose <b>Disable workflow</b>. If you build both ways, both could use the same build number, and TestFlight would refuse the second one.</p>`,
+  };
+}
 // What the guides say about later builds, with and without automatic updates.
 for (const app of Object.values(apps)) {
   const isNew = app.page === 'page-new.html';

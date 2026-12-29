@@ -31,4 +31,6 @@ Every step has worked on an account that had never had Loop, with fixes along th
 
 ## LoopFollow (early test)
 
-`docs/loopfollow/` (https://loopkit.github.io/xcode-cloud-setup/loopfollow/) sets up LoopFollow, for new and existing builders alike. It uses the first-time page and both scripts. **It works only from LoopFollow's `dev` branch for now:** the build script was added there in [loopandlearn/LoopFollow#898](https://github.com/loopandlearn/LoopFollow/pull/898) and isn't in `main` yet. With that script it has worked once on a real Apple account, from identifiers to a build in TestFlight. It doesn't cover LoopFollow_Second or LoopFollow_Third.
+`docs/loopfollow/` (https://loopkit.github.io/xcode-cloud-setup/loopfollow/) sets up LoopFollow, for new and existing builders alike. It uses the first-time page and both scripts. **It works only from LoopFollow's `dev` branch for now:** the build script was added there in [loopandlearn/LoopFollow#898](https://github.com/loopandlearn/LoopFollow/pull/898) and isn't in `main` yet. With that script it has worked once on a real Apple account, from identifiers to a build in TestFlight.
+
+`docs/loopfollow-second/` and `docs/loopfollow-third/` do the same for [LoopFollow_Second](https://github.com/loopandlearn/LoopFollow_Second) and [LoopFollow_Third](https://github.com/loopandlearn/LoopFollow_Third), each with its own shortcut. They work from `main`, which has the build script. Nobody has tried them on a real Apple account yet. Build them with `node build.mjs followSecond` and `node build.mjs followThird`.

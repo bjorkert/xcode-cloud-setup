@@ -1,5 +1,5 @@
 // Serves a stand-in for App Store Connect that runs the real bookmarklet and drives it. Prints the results the page posts back.
-// node test.mjs [port]; then open http://localhost:PORT/loop http://localhost:PORT/trio, /new, /follow, /identifiers and /follow-identifiers in the browser under test. Nothing here contacts Apple or GitHub.
+// node test.mjs [port]; then open http://localhost:PORT/loop http://localhost:PORT/trio, /new, /follow, /followSecond, /followThird, /identifiers, /follow-identifiers, /followSecond-identifiers and /followThird-identifiers in the browser under test. Nothing here contacts Apple or GitHub.
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 // Written out here, not taken from apps.mjs, so a wrong value there fails.
@@ -10,10 +10,14 @@ const expected = {
 expected.loop.onlyPhones = true;
 expected.new = { ...expected.loop, firstTime: true };
 expected.follow = { name: 'LoopFollow', fork: 'LoopFollow', bundle: 'com.ABCDE12345.LoopFollow', container: 'LoopFollow.xcworkspace', scheme: 'LoopFollow', minIOS: '18.0', variables: {}, firstTime: true };
+expected.followSecond = { name: 'LoopFollow_Second', fork: 'LoopFollow_Second', bundle: 'com.ABCDE12345.LoopFollow.Second', container: 'LoopFollow_Second.xcworkspace', scheme: 'LoopFollow', minIOS: '18.0', variables: {}, firstTime: true };
+expected.followThird = { name: 'LoopFollow_Third', fork: 'LoopFollow_Third', bundle: 'com.ABCDE12345.LoopFollow.Third', container: 'LoopFollow_Third.xcworkspace', scheme: 'LoopFollow', minIOS: '18.0', variables: {}, firstTime: true };
 // The page for Apple's developer site, and what each identifier must have there.
 const developer = {
   identifiers: { mark: 'new', name: 'Loop', main: 'com.ABCDE12345.loopkit.Loop', group: 'group.com.ABCDE12345.loopkit.LoopGroup', needs: 'the App Group, Time Sensitive Notifications', caps: { '': 'APP_GROUPS,HEALTHKIT,NFC_TAG_READING,PUSH_NOTIFICATIONS,SIRIKIT,USERNOTIFICATIONS_TIMESENSITIVE', '.Loop-Intent-Extension': 'APP_GROUPS', '.statuswidget': 'APP_GROUPS', '.LoopWidgetExtension': 'APP_GROUPS', '.LoopWatch': '', '.LoopWatch.watchkitextension': 'HEALTHKIT,SIRIKIT' } },
   'follow-identifiers': { mark: 'follow', name: 'LoopFollow', main: 'com.ABCDE12345.LoopFollow', group: 'group.com.ABCDE12345.LoopFollow', needs: 'the App Group', caps: { '': 'APP_GROUPS,PUSH_NOTIFICATIONS', '.LoopFollowLAExtension': 'APP_GROUPS', '.LoopFollowNotificationService': 'APP_GROUPS', '.watchkitapp': 'APP_GROUPS', '.watchkitapp.widgets': 'APP_GROUPS' } },
+  'followSecond-identifiers': { mark: 'followSecond', name: 'LoopFollow_Second', item: 'LoopFollowSecond', main: 'com.ABCDE12345.LoopFollow.Second', group: 'group.com.ABCDE12345.LoopFollow.Second', needs: 'the App Group', caps: { '': 'APP_GROUPS,PUSH_NOTIFICATIONS', '.LoopFollowLAExtension': 'APP_GROUPS', '.LoopFollowNotificationService': 'APP_GROUPS', '.watchkitapp': 'APP_GROUPS', '.watchkitapp.widgets': 'APP_GROUPS' } },
+  'followThird-identifiers': { mark: 'followThird', name: 'LoopFollow_Third', item: 'LoopFollowThird', main: 'com.ABCDE12345.LoopFollow.Third', group: 'group.com.ABCDE12345.LoopFollow.Third', needs: 'the App Group', caps: { '': 'APP_GROUPS,PUSH_NOTIFICATIONS', '.LoopFollowLAExtension': 'APP_GROUPS', '.LoopFollowNotificationService': 'APP_GROUPS', '.watchkitapp': 'APP_GROUPS', '.watchkitapp.widgets': 'APP_GROUPS' } },
 };
 // The Loop page again, with automatic updates offered, which the published pages do not do yet.
 expected.automatic = { ...expected.loop, automatic: true };
@@ -235,7 +239,7 @@ function devPage(mark, app) {
       ok('linked to the App Group', ids.every(i => !i.caps.APP_GROUPS || i.caps.APP_GROUPS.join() === 'G0')); ok('says what is next', text().includes(`ready for ${app.name}. Next, open App Store Connect`));
       const before = writes.length; await click(0); ok('a second check finds nothing to do', isReady() && b()[1].hidden && writes.length === before);
       const mine = { id: 'X1', identifier: main, name: 'My own name', caps: { APP_GROUPS: ['OTHER'], HEALTHKIT: [], SIRIKIT: [], PUSH_NOTIFICATIONS: [], NFC_TAG_READING: [], ICLOUD: [] } }, stranger = { id: 'X2', identifier: 'com.other.app', name: 'Other', caps: {} };
-      await start([mine, stranger], [{ identifier: 'group.other', applicationGroup: 'OTHER' }]); await click(0); ok('names what is missing', text().split('\n').some(l => l.trim() === `${app.name}: needs ${app.needs}`)); await click(1);
+      await start([mine, stranger], [{ identifier: 'group.other', applicationGroup: 'OTHER' }]); await click(0); ok('names what is missing', text().split('\n').some(l => l.trim() === `${app.item || app.name}: needs ${app.needs}`)); await click(1);
       ok('adds to an existing identifier and keeps the rest', mine.caps.APP_GROUPS.join() === 'OTHER,G1' && app.caps[''].split(',').every(c => c in mine.caps) && 'ICLOUD' in mine.caps && mine.name === 'My own name' && ids.length === count + 1);
       ok('leaves other apps alone', !Object.keys(stranger.caps).length && !writes.some(w => w.p.includes('X2') || w.how === 'DELETE' || /delete/i.test(w.p)));
       for (const how of ['POST', 'PATCH']) { await start(); await click(0); failOnce = how; await click(1); const stopped = /Stopped.*HTTP 500/.test(text()); await click(0); await click(1); ok(`continues after ${how} fails`, stopped && ids.length === count && groups.length === 1 && isReady()); }
