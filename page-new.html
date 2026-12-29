@@ -23,10 +23,7 @@ details { border-top: 1px solid var(--line); padding: 16px 0; } summary { font-w
 <body>
 <h1>{{firstTitle}}</h1>
 <p>Set up everything {{name}} needs from your iPhone, then let Apple build it and send it to TestFlight. You don't need a Mac.</p>
-<div class="notice">
-{{firstNotice}}
-</div>
-{{firstWho}}
+{{noticeBox}}{{firstWho}}
 <p><b>Use the Safari app for all of this.</b> If you opened this page inside another app, such as a chat or mail app, open it in Safari first.</p>
 {{firstBefore}}
 <section>
@@ -39,7 +36,7 @@ details { border-top: 1px solid var(--line); padding: 16px 0; } summary { font-w
 <section>
 <h2>2. Make your copy of {{name}}</h2>
 <a class="button" href="https://github.com/{{upstream}}/fork">Copy {{name}} on GitHub</a>
-<p style="margin-top:12px">Leave the name as <b>{{fork}}</b> and tap <b>Create fork</b>. To get the development version as well, first turn off <b>Copy the main branch only</b>.</p>
+<p style="margin-top:12px">Leave the name as <b>{{fork}}</b> and tap <b>Create fork</b>.{{copyDev}}</p>
 </section>
 <section>
 <h2>3. Add the shortcut</h2>
@@ -58,8 +55,7 @@ details { border-top: 1px solid var(--line); padding: 16px 0; } summary { font-w
 <li>Sign in, and stay on that page.</li>
 <li>Tap the menu button beside the address, then <b>Share</b>. On older iPhones, <b>Share</b> is at the bottom of the screen.</li>
 <li>Tap <b>View More</b> if you see it, scroll to the bottom, and tap <b>Set Up New {{name}}</b>.</li>
-<li>Choose <b>main</b> (the released version) or <b>dev</b> (the development version).</li>
-<li>iPhone asks whether the shortcut can connect to <b>api.github.com</b>, where it looks for your copy, and then to <b>apple.com</b>, where it opens the form. The warnings are the same for every shortcut like this. Tap <b>Allow</b> each time.</li>
+{{chooseBranch}}<li>iPhone asks whether the shortcut can connect to <b>api.github.com</b>, where it looks for your copy, and then to <b>apple.com</b>, where it opens the form. The warnings are the same for every shortcut like this. Tap <b>Allow</b> each time.</li>
 <li>Tap <b>Check</b>. This changes nothing. Then tap <b>Create what is missing</b>.</li>
 <li>Wait until it says your Apple account is ready.</li>
 </ol>

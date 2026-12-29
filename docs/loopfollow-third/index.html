@@ -23,15 +23,11 @@ details { border-top: 1px solid var(--line); padding: 16px 0; } summary { font-w
 <body>
 <h1>Build LoopFollow_Third with Xcode Cloud</h1>
 <p>Set up everything LoopFollow_Third needs from your iPhone, then let Apple build it and send it to TestFlight. You don't need a Mac.</p>
-<div class="notice">
-<p><b>This is an early test.</b> Nobody has told us yet that they finished it on a real Apple account. If a step stops, tell us which one and what it said.</p>
-<p><b>Choose <code>main</code></b> in step 4 and again in step 5. The <code>dev</code> branch doesn't have the build script.</p>
-</div>
 <p><b>LoopFollow_Third is an extra copy of LoopFollow</b>, for following more than one person from the same phone. It is a separate app, with its own copy on GitHub and its own shortcut. For the first person, use <a href="../loopfollow/">the LoopFollow guide</a>.</p>
 <p><b>This works whether or not you have built LoopFollow_Third before.</b> It adds only what your Apple account is missing.</p>
 <div class="notice">
 <p><b>Is LoopFollow_Third already in your TestFlight?</b> Then you have both accounts and your copy on GitHub, so you can skip steps 1 and 2:</p>
-<ol><li>Open your copy of LoopFollow_Third on GitHub, choose the <b>main</b> branch, tap <b>Sync fork</b>, then <b>Update branch</b>.</li>
+<ol><li>Open your copy of LoopFollow_Third on GitHub, tap <b>Sync fork</b>, then <b>Update branch</b>.</li>
 <li>Continue from <a href="#add">step 3</a>, and do all the steps after it. Step 4 adds only what your Apple account is missing.</li>
 <li>In step 5, the form finds the app you have, so it doesn't ask for a name. If you don't see <b>Add me to TestFlight</b>, you are already in the group and can go on to <b>Start a build</b>.</li></ol>
 <p>The new build updates the app you have.</p>
@@ -49,7 +45,7 @@ details { border-top: 1px solid var(--line); padding: 16px 0; } summary { font-w
 <section>
 <h2>2. Make your copy of LoopFollow_Third</h2>
 <a class="button" href="https://github.com/loopandlearn/LoopFollow_Third/fork">Copy LoopFollow_Third on GitHub</a>
-<p style="margin-top:12px">Leave the name as <b>LoopFollow_Third</b> and tap <b>Create fork</b>. To get the development version as well, first turn off <b>Copy the main branch only</b>.</p>
+<p style="margin-top:12px">Leave the name as <b>LoopFollow_Third</b> and tap <b>Create fork</b>.</p>
 </section>
 <section>
 <h2>3. Add the shortcut</h2>
@@ -68,7 +64,6 @@ details { border-top: 1px solid var(--line); padding: 16px 0; } summary { font-w
 <li>Sign in, and stay on that page.</li>
 <li>Tap the menu button beside the address, then <b>Share</b>. On older iPhones, <b>Share</b> is at the bottom of the screen.</li>
 <li>Tap <b>View More</b> if you see it, scroll to the bottom, and tap <b>Set Up New LoopFollow_Third</b>.</li>
-<li>Choose <b>main</b> (the released version) or <b>dev</b> (the development version).</li>
 <li>iPhone asks whether the shortcut can connect to <b>api.github.com</b>, where it looks for your copy, and then to <b>apple.com</b>, where it opens the form. The warnings are the same for every shortcut like this. Tap <b>Allow</b> each time.</li>
 <li>Tap <b>Check</b>. This changes nothing. Then tap <b>Create what is missing</b>.</li>
 <li>Wait until it says your Apple account is ready.</li>

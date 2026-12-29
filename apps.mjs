@@ -54,7 +54,7 @@ apps.new = {
 // For people who already have the app: which steps to skip, and what looks different in the rest.
 const already = (name, branch) => `<div class="notice">
 <p><b>Is ${name} already in your TestFlight?</b> Then you have both accounts and your copy on GitHub, so you can skip steps 1 and 2:</p>
-<ol><li>Open your copy of ${name} on GitHub, choose the ${branch} branch, tap <b>Sync fork</b>, then <b>Update branch</b>.</li>
+<ol><li>Open your copy of ${name} on GitHub, ${branch ? `choose the ${branch} branch, ` : ''}tap <b>Sync fork</b>, then <b>Update branch</b>.</li>
 <li>Continue from <a href="#add">step 3</a>, and do all the steps after it. Step 4 adds only what your Apple account is missing.</li>
 <li>In step 5, the form finds the app you have, so it doesn't ask for a name. If you don't see <b>Add me to TestFlight</b>, you are already in the group and can go on to <b>Start a build</b>.</li></ol>
 <p>The new build updates the app you have.</p>
@@ -90,16 +90,21 @@ for (const [key, which] of [['followSecond', 'Second'], ['followThird', 'Third']
     // The names the "identifiers" lane gives them.
     groupName: `LoopFollow${which} App Group`,
     identifiers: JSON.stringify(JSON.parse(follow.identifiers).map(i => ({ ...i, name: i.name.replace('LoopFollow', 'LoopFollow' + which) }))),
-    noScript: 'Make sure the username is right and the branch is main, and sync your fork.',
+    noScript: 'Make sure the username is right, and sync your fork.',
     pageBuildTime: `When the build finishes, ${name} appears there.`,
     firstTitle: `Build ${name} with Xcode Cloud`,
-    firstNotice: '<p><b>This is an early test.</b> Nobody has told us yet that they finished it on a real Apple account. If a step stops, tell us which one and what it said.</p>\n<p><b>Choose <code>main</code></b> in step 4 and again in step 5. The <code>dev</code> branch doesn\'t have the build script.</p>',
-    firstWho: `<p><b>${name} is an extra copy of LoopFollow</b>, for following more than one person from the same phone. It is a separate app, with its own copy on GitHub and its own shortcut. For the first person, use <a href="../loopfollow/">the LoopFollow guide</a>.</p>\n<p><b>This works whether or not you have built ${name} before.</b> It adds only what your Apple account is missing.</p>\n${already(name, '<b>main</b>')}\n<p><b>If you already build ${name} with GitHub</b>, turn that build off when you finish here. In your fork, open <b>Actions</b>, choose the build, tap the <b>...</b> menu, and choose <b>Disable workflow</b>. If you build both ways, both could use the same build number, and TestFlight would refuse the second one.</p>`,
+    firstNotice: '', branches: 'main',
+    firstWho: `<p><b>${name} is an extra copy of LoopFollow</b>, for following more than one person from the same phone. It is a separate app, with its own copy on GitHub and its own shortcut. For the first person, use <a href="../loopfollow/">the LoopFollow guide</a>.</p>\n<p><b>This works whether or not you have built ${name} before.</b> It adds only what your Apple account is missing.</p>\n${already(name)}\n<p><b>If you already build ${name} with GitHub</b>, turn that build off when you finish here. In your fork, open <b>Actions</b>, choose the build, tap the <b>...</b> menu, and choose <b>Disable workflow</b>. If you build both ways, both could use the same build number, and TestFlight would refuse the second one.</p>`,
   };
 }
 // What the guides say about later builds, with and without automatic updates.
 for (const app of Object.values(apps)) {
   const isNew = app.page === 'page-new.html';
+  app.branches ||= 'main,dev'; // the shortcut asks which one, if there is a choice
+  const choice = app.branches.includes(',');
+  app.copyDev = choice ? ' To get the development version as well, first turn off <b>Copy the main branch only</b>.' : '';
+  app.chooseBranch = choice ? '<li>Choose <b>main</b> (the released version) or <b>dev</b> (the development version).</li>\n' : '';
+  app.noticeBox = app.firstNotice ? `<div class="notice">\n${app.firstNotice}\n</div>\n` : '';
   app.mailNote = app.onlyPhones !== 'true' ? '' : `\n<p><b>Apple may email you that the build "has one or more issues"</b>, about Macs with Apple silicon and Apple Vision Pro. You can ignore that email: ${app.name} isn't made for those devices, and it works the same on your iPhone.</p>`;
   app.later = app.automatic !== 'true'
     ? (isNew ? '<p>Builds never start by themselves, and each one expires after 90 days. To build again, open your copy on GitHub and tap <b>Sync fork</b>, then run the shortcut in App Store Connect, tap <b>Check</b>, and tap <b>Start a build</b>.</p>'

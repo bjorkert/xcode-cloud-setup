@@ -1,8 +1,9 @@
-# python3 shortcut.py OUTPUT NAME FORK < form: writes the unsigned shortcut for one app. build.mjs runs it.
-# It asks for the username and branch, looks for the build script on GitHub (Apple's page can't), then opens the form with the answer.
+# python3 shortcut.py OUTPUT NAME FORK BRANCHES < form: writes the unsigned shortcut for one app. build.mjs runs it.
+# It asks for the username, and for the branch if BRANCHES (comma-separated) has more than one, looks for the build script on GitHub (Apple's page can't), then opens the form with the answer.
 import plistlib, sys, uuid
 actions, SLOT = [], '\ufffc'
-output, app, fork = sys.argv[1:]
+output, app, fork, choices = sys.argv[1:]
+choices = choices.split(',')
 def add(kind, name=None, **parameters):
     ident = str(uuid.uuid4()).upper()
     actions.append({'WFWorkflowActionIdentifier': 'is.workflow.actions.' + kind, 'WFWorkflowActionParameters': {'UUID': ident, **parameters}})
@@ -27,9 +28,11 @@ add('ask', 'Ask for Input', WFAskActionPrompt='Your GitHub username', WFInputTyp
 answer = add('conditional', 'If Result', GroupingIdentifier=group, WFControlFlowMode=2)
 # Keep only characters a GitHub name can have. This also keeps the answer safe inside the script below.
 name = add('text.replace', 'Updated Text', WFInput=text('%s', answer), WFReplaceTextFind=r'[^\w./-]', WFReplaceTextReplace='', WFReplaceTextRegularExpression=True)
-branches = add('list', 'List', WFItems=['main', 'dev'])  # chosen, not typed: the keyboard would capitalise it. The form takes any other branch.
-branch = add('choosefromlist', 'Chosen Item', WFInput={'Value': branches, 'WFSerializationType': 'WFTextTokenAttachment'},
-    WFChooseFromListActionPrompt=f'Which {app} do you want to build? main is the released version, dev is the development version.')
+if len(choices) == 1: branch = add('gettext', 'Text', WFTextActionText=choices[0])
+else:
+    branches = add('list', 'List', WFItems=choices)  # chosen, not typed: the keyboard would capitalise it. The form takes any other branch.
+    branch = add('choosefromlist', 'Chosen Item', WFInput={'Value': branches, 'WFSerializationType': 'WFTextTokenAttachment'},
+        WFChooseFromListActionPrompt=f'Which {app} do you want to build? main is the released version, dev is the development version.')
 header = {'WFItemType': 0, 'WFKey': text('Accept'), 'WFValue': text('application/vnd.github.raw+json')}
 page = add('downloadurl', 'Contents of URL', WFURL=text('https://api.github.com/repos/%s/' + fork + '/contents/ci_scripts/ci_post_clone.sh?ref=%s', name, branch),
     ShowHeaders=True, WFHTTPMethod='GET', WFHTTPHeaders={'Value': {'WFDictionaryFieldValueItems': [header]}, 'WFSerializationType': 'WFDictionaryFieldValue'})
